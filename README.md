@@ -206,7 +206,7 @@ the-sea-within/
 ├── docs/
 │   └── STORAGE.md                event shapes, every MongoDB collection and why it looks that way
 ├── benchmarks/                   scripts and results behind the numbers in the paper
-├── paper/                        the demo paper (main.pdf and LaTeX)
+├── paper/                        the demo paper: The-Sea-Within-Demo-Paper.pdf, made from main.tex
 └── proposal/                     the one-page proposal
 ```
 
