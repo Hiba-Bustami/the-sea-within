@@ -5,7 +5,6 @@
 
 % ---- FILL IN ----------------------------------------------------------------
 \newcommand{\studentname}{Hiba Bustami}
-\newcommand{\videourl}{[link to the demo video]}
 % -----------------------------------------------------------------------------
 \newcommand{\repourl}{https://github.com/Hiba-Bustami/the-sea-within}
 \newcommand{\callout}[1]{\textsf{\textbf{(#1)}}}
@@ -25,7 +24,7 @@ computes windowed results in Scala, MongoDB stores them, and rules turn them int
 illuminated garment and a responsive interior. A Count-Min Sketch finds the most popular of 200,000
 garments in 106\,KB. Visitors can raise a wearer's activation, fill a zone with people, or shrink the
 sketch until it names the wrong garments, and watch the system respond within seconds.
-Code: \url{\repourl}. Video: \videourl.
+Code: \url{\repourl}.
 \end{abstract}
 \maketitle
 
@@ -36,7 +35,7 @@ Online shops can read them from click logs. In a physical store the signals are 
 readers, room sensors and, in an interactive show, the wearables of the people who present the
 garments.
 
-Three properties make this a big data problem. \emph{Rate}: a store chain with 100 shops and ten
+Three properties make this a big data problem. \emph{Rate}: for example, a store chain with 100 shops and ten
 interactions per second in each shop produces 1,000 events per second, or 86 million per day.
 \emph{Number of distinct items}: a catalogue of 200,000 garments means that exact counting needs one
 counter per garment for every open time window. \emph{Time}: a light effect that follows a wearer's
@@ -174,7 +173,7 @@ sketch. \callout{5} Size of the sketch and its measured error.}
 \textbf{Scenario 1: the garment responds.} The visitor chooses a wearer \callout{1} and presses
 \emph{Raise this wearer's activation} \callout{3}. The simulated heart rate and skin conductance rise.
 The 30\,s average crosses the two thresholds, and the garment changes from a soft blue glow to a
-blue-purple flow and then to brighter purple patterns, in our tests within 10 to 20\,s. The visitor then moves a threshold
+blue-purple flow and then to brighter purple patterns, in five trials after 10 to 14\,s. The visitor then moves a threshold
 slider and sees that the same signal leads to another colour. \emph{Lesson:} windows trade
 speed for stability, and the response is a design rule that people can change.
 
@@ -186,8 +185,8 @@ speeds.
 
 \textbf{Scenario 3: breaking the sketch.} The visitor moves the accepted error from 0.001 to 0.05
 \callout{3}. Spark restarts the trend query with a table of only 55 columns, refills the current
-windows from Kafka, and the overcount in \callout{5} jumps. In our runs one or two garments
-with hardly any events entered the top ten. Moving the slider back repairs the ranking. \emph{Lesson:} the parameters of
+windows from Kafka, and the overcount in \callout{5} jumps, in our trial to
+between 63 and 97\% over four windows. One to three garments with fewer than ten events entered each top ten. Moving the slider back repairs the ranking. \emph{Lesson:} the parameters of
 a sketch are a contract between memory and error, and here both sides of it are visible.
 
 \section{Conclusion and Future Work}

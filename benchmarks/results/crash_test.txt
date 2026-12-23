@@ -1,0 +1,4 @@
+killing Spark without warning
+starting Spark again
+stored when killed 426,659, stored now 500,379, sent in that range 500,379
+missing: 0

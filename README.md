@@ -73,7 +73,7 @@ docker compose ps -a
 **Then try the dashboard, from top to bottom:**
 
 1. **Look at the top right.** "Events sent" should show about 1,000 per second.
-2. **Make the dress react.** Press **Raise this wearer's activation**. After 10 to 20 seconds the dress goes from
+2. **Make the dress react.** Press **Raise this wearer's activation**. After 10 to 15 seconds the dress goes from
    blue to bright purple. After a minute it calms down.
 3. **Make the room react.** Choose a zone under "Living interior" and press **Fill this zone with people**. The art on
    the wall changes, and later the ventilation.
@@ -204,9 +204,7 @@ the-sea-within/
 │   └── static/                   app.js: charts, scenes.js: dress and room, style.css: look
 │
 ├── docs/
-│   ├── STORAGE.md                event shapes, every MongoDB collection and why it looks that way
-│   ├── DEMO.md                   video script, plan for the live session, likely questions
-│   └── CHECKLIST.md              every requirement and where it is fulfilled, future work
+│   └── STORAGE.md                event shapes, every MongoDB collection and why it looks that way
 ├── benchmarks/                   scripts and results behind the numbers in the paper
 ├── paper/                        the demo paper (main.pdf and LaTeX)
 └── proposal/                     the one-page proposal
@@ -261,6 +259,7 @@ The unit tests run every time Docker builds the Spark container. If one fails, t
 |---|---|
 | `run_sketch.sh` | Count-Min Sketch and HyperLogLog++ against exact counting: error, memory, time |
 | `load_test.py` | time from event to database at 1,000, 4,000 and 8,000 events per second |
+| `response_test.py` | seconds until garment and room react, and what a sketch that is too small gets wrong |
 | `crash_test.py` | kills Spark and checks that no event is missing |
 | `make_figures.py` | figure and tables of the paper |
 
@@ -269,6 +268,27 @@ These scripts run on your computer, not in a container. They need Python and
 
 Results with 4 virtual cores: the sketch uses 106 KB instead of 8.3 MB, with 0.68 % error on the top ten
 garments. At 8,000 events per second, half of the events are in the database within 2.9 seconds.
+
+---
+
+## 8. How the work is distributed
+
+* Kafka splits each topic into partitions, and Spark reads the partitions in parallel.
+* Each task builds its own partial sketch from the events it has read. Spark then adds the partial sketches.
+  About 106 KB per task and window is moved, not the events themselves.
+* Averages work the same way: each task sends a sum and a count, and Spark adds them.
+* Here all tasks run on one computer (`local[12]`). On a cluster the `--master` option changes, together with
+  a shared checkpoint folder and more than one Kafka broker.
+
+## 9. Future work
+
+1. **Real sources.** Connect RFID readers, sensors and a wearable through their own producers.
+2. **Real lights.** A microcontroller reads `/api/output/garment/dev_01` and drives an LED strip.
+3. **Three Kafka brokers with replication 3 and a Spark cluster**, to survive the loss of a machine.
+4. **Learned responses.** Replace the fixed thresholds by a model per wearer.
+5. **Bloom filter** for repeated RFID reads of the same tag.
+6. **Privacy.** Signals of real people need consent, pseudonyms and a shorter storage time.
+7. **Skewed keys.** Split the most popular garments over several partitions when rates grow.
 
 ## AI assistance
 

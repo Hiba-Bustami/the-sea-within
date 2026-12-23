@@ -1,0 +1,8 @@
+scenario,target,state_before,first_change_s,goal,goal_s
+activation,dev_03,soft_blue,4.0,bright_purple,10.1
+activation,dev_04,soft_blue,6.1,bright_purple,14.1
+activation,dev_05,soft_blue,9.9,bright_purple,9.9
+activation,dev_06,soft_blue,8.9,bright_purple,9.9
+activation,dev_07,soft_blue,2.0,bright_purple,10.1
+surge,atrium,calm_tide/normal,8.1,luminous_surge,10.5
+surge,atrium,luminous_surge/normal,8.3,boost,11.7

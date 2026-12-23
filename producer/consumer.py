@@ -4,7 +4,7 @@
     python consumer.py --topic fashion_events --show 5     print five messages and stop
 
 Spark is the real consumer of this project (see StreamingApp.scala). This script is for looking
-inside Kafka, for example in the demo video: it shows the messages, their key and their partition.
+inside Kafka: it shows the messages, their key and their partition.
 """
 import argparse
 import os

@@ -47,9 +47,9 @@ events/s & events/s & p50 & p95 & batch (s) & KB\\
 \end{table}
 
 \textbf{Latency.} Table~\ref{tab:load} shows that eight times more events raise the median latency only
-from 2.2 to 2.9\,s. Most of it is waiting for the next 3\,s trigger. The state of the trend query stays
+from 2.2 to 2.9\,s. Part of it is waiting for the next 3\,s trigger. The state of the trend query stays
 at 980\,KB for all open windows, whatever the rate. At 8,000 events/s its batches take 2.9\,s, close to
-the 3\,s trigger, so this is about the limit of this machine at the present settings.
+the 3\,s trigger, so little room is left on this machine at the present settings.
 
-\textbf{Recovery.} We killed Spark during a run and started it again 20\,s later. All 332,902 fashion events
-sent in that run were stored exactly once.
+\textbf{Recovery.} We killed Spark during a run and started it again 20\,s later. All 500,379 fashion events
+of that run were stored, and none was missing or stored twice.
